@@ -1,0 +1,27 @@
+Subject: dispatch at {{companyName}}
+
+Hi {{firstName}},
+
+Saw {{companyName}} is hiring dispatchers. Most brokers we work with usually spend hours a day on carrier calls. FreightPilot matches loads to carriers before anyone picks up the phone.
+
+Worth a 15-minute call next week?
+
+{{sendingAccountFirstName}}
+---
+Subject: Re: dispatch at {{companyName}}
+
+Hi {{firstName}},
+
+Just following up on my last note. I think the fastest win for most teams is automating the first round of carrier outreach. We offer a free 2-week pilot so you can see it on your own lanes.
+
+Open to it?
+
+{{sendingAccountFirstName}}
+---
+Subject: Re: dispatch at {{companyName}}
+
+{{firstName}}, last one from me.
+
+If carrier calls aren't a problem right now, no worries at all. If they are, here's my calendar: https://cal.com/dana-northbeam/15min
+
+{{sendingAccountFirstName}}

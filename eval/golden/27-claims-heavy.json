@@ -1,0 +1,14 @@
+{
+  "id": "claims-heavy",
+  "description": "Several specific claims that must not change",
+  "tags": [
+    "claims",
+    "numbers"
+  ],
+  "steps": [
+    {
+      "subject": "how {{companyName}} could add pipeline",
+      "body": "Hi {{firstName}},\n\nLast year we generated $4.2M in pipeline for 11 SaaS clients. Our average client books 18 meetings a month and stays 14 months.\n\nWould a call on Thursday work?\n\nEvan"
+    }
+  ]
+}

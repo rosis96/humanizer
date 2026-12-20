@@ -1,0 +1,13 @@
+{
+  "id": "no-tokens",
+  "description": "Email with no protected tokens at all",
+  "tags": [
+    "no_tokens"
+  ],
+  "steps": [
+    {
+      "subject": "outbound question",
+      "body": "Hi there,\n\nWe help small law firms get in front of in-house counsel at mid-size companies. Most firms we talk to get their work from referrals and want a second channel.\n\nWould a short call be useful?\n\nNina"
+    }
+  ]
+}

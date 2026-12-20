@@ -1,0 +1,14 @@
+{
+  "id": "bare-domains-email",
+  "description": "Bare domains and an email address",
+  "tags": [
+    "urls",
+    "email"
+  ],
+  "steps": [
+    {
+      "subject": "{{companyName}} partnership",
+      "body": "Hi {{firstName}},\n\nI lead partnerships at brightlane.io. If it is easier, you can reach me directly at amy@brightlane.io or book at cal.com/amy-brightlane.\n\nWould next Tuesday work for a call?\n\nAmy"
+    }
+  ]
+}

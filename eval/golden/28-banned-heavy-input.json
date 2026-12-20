@@ -1,0 +1,13 @@
+{
+  "id": "banned-heavy-input",
+  "description": "Input full of AI tells (rewrite should clean it)",
+  "tags": [
+    "ai_tells"
+  ],
+  "steps": [
+    {
+      "subject": "Unlock the potential of {{companyName}}",
+      "body": "Hi {{firstName}},\n\nI hope this email finds you well. In today's competitive landscape, it's important to note that pipeline is a game-changer. Our robust, seamless platform empowers teams to delve into actionable insights.\n\nLet's dive in. Would you be open to a call?\n\nBest,\n{{sendingAccountFirstName}}"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "sequence-3-step",
+  "description": "Three-step sequence with follow-ups",
+  "tags": [
+    "sequence"
+  ],
+  "steps": [
+    {
+      "subject": "{{companyName}} + more booked jobs",
+      "body": "Hi {{firstName}},\n\nSaw {{companyName}} services the whole Phoenix metro. We help plumbing companies book more commercial maintenance contracts, usually 5 to 10 new accounts a quarter.\n\nWorth a quick call?\n\n{{sendingAccountFirstName}}"
+    },
+    {
+      "subject": "Re: {{companyName}} + more booked jobs",
+      "body": "Hi {{firstName}},\n\nOne more thought. Most owners we talk to say the hard part is getting in front of facility managers. That is the part we handle.\n\nOpen to 15 minutes next week?\n\n{{sendingAccountFirstName}}"
+    },
+    {
+      "subject": "Re: {{companyName}} + more booked jobs",
+      "body": "{{firstName}}, last note from me. If now is not the time, no problem. Here is my calendar if it ever is: https://cal.com/revcadence/15\n\n{{sendingAccountFirstName}}"
+    }
+  ]
+}

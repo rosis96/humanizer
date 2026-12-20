@@ -1,0 +1,13 @@
+{
+  "id": "back-to-back-tokens",
+  "description": "Tokens with no space between them",
+  "tags": [
+    "adjacent"
+  ],
+  "steps": [
+    {
+      "subject": "{{firstName}}{{lastName}}",
+      "body": "Hi {{firstName}}{{lastName}},\n\nI saw {{companyName}}{{custom_suffix}} is expanding into Texas. We help HVAC companies book more maintenance contracts there.\n\nCan I send a two-minute video?\n\nTom"
+    }
+  ]
+}

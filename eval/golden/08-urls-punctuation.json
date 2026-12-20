@@ -1,0 +1,13 @@
+{
+  "id": "urls-punctuation",
+  "description": "URLs followed by punctuation and in parentheses",
+  "tags": [
+    "urls"
+  ],
+  "steps": [
+    {
+      "subject": "case study for {{companyName}}",
+      "body": "Hi {{firstName}},\n\nWe wrote up how a dental group in Ohio filled its schedule (https://revcadence.com/cases/dental-ohio). The short version is at www.revcadence.com/short.\n\nWant me to send the full deck?\n\nAmy"
+    }
+  ]
+}

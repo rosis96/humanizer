@@ -1,0 +1,13 @@
+{
+  "id": "curly-quotes-invisible",
+  "description": "Curly quotes, zero-width chars and nbsp (sanitize)",
+  "tags": [
+    "sanitize"
+  ],
+  "steps": [
+    {
+      "subject": "{{companyName}}’s growth",
+      "body": "Hi {{firstName}},\n\nI’m reaching out because {{companyName}}​ just raised a round. “More pipeline” is usually the next ask from the board.\n\nWe can help with that. Worth a call?\n\nKim"
+    }
+  ]
+}

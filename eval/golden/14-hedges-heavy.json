@@ -1,0 +1,13 @@
+{
+  "id": "hedges-heavy",
+  "description": "Lots of hedging that must survive",
+  "tags": [
+    "hedges"
+  ],
+  "steps": [
+    {
+      "subject": "a hunch about {{companyName}}",
+      "body": "Hi {{firstName}},\n\nI could be wrong, but I think your team might be spending more time on lead research than it needs to. In my experience, most agencies usually find a few hours a week once that part is handled.\n\nMaybe worth a quick look?\n\nLeo"
+    }
+  ]
+}

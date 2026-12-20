@@ -1,0 +1,14 @@
+{
+  "id": "very-short",
+  "description": "Very short three-line email",
+  "tags": [
+    "length",
+    "short"
+  ],
+  "steps": [
+    {
+      "subject": "{{firstName}}?",
+      "body": "{{firstName}}, still hiring SDRs at {{companyName}}?\n\nWe can cover the gap. Worth a chat?\n\nBen"
+    }
+  ]
+}

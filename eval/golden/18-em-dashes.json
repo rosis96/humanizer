@@ -1,0 +1,13 @@
+{
+  "id": "em-dashes",
+  "description": "Input already full of em dashes",
+  "tags": [
+    "em_dash"
+  ],
+  "steps": [
+    {
+      "subject": "{{companyName}} — quick idea",
+      "body": "Hi {{firstName}},\n\nWe help roofing companies get commercial jobs — not just residential. Most owners we talk to — especially in Florida — want steadier work in the off season.\n\nOpen to a call next week?\n\nRay"
+    }
+  ]
+}

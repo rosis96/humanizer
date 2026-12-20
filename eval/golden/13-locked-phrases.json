@@ -1,0 +1,18 @@
+{
+  "id": "locked-phrases",
+  "description": "Locked product and offer wording",
+  "tags": [
+    "locked_phrases"
+  ],
+  "lockedPhrases": [
+    "Northbeam Logistics",
+    "FreightPilot",
+    "free 2-week pilot"
+  ],
+  "steps": [
+    {
+      "subject": "FreightPilot for {{companyName}}",
+      "body": "Hi {{firstName}},\n\nNorthbeam Logistics built FreightPilot to match loads to carriers before your team picks up the phone. We are offering a free 2-week pilot to a few brokers this month.\n\nWant one of the spots?\n\nDana"
+    }
+  ]
+}

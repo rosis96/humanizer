@@ -1,0 +1,22 @@
+{
+  "id": "sequence-2-step-hedges",
+  "description": "Two-step sequence with hedges and locked offer",
+  "tags": [
+    "sequence",
+    "hedges",
+    "locked_phrases"
+  ],
+  "lockedPhrases": [
+    "Revenue Sprint"
+  ],
+  "steps": [
+    {
+      "subject": "a thought on {{companyName}} onboarding",
+      "body": "Hi {{firstName}},\n\nI think most HR software buyers probably care more about onboarding time than features. We help vendors like {{companyName}} reach them with a Revenue Sprint offer.\n\nOpen to a call?\n\nDev"
+    },
+    {
+      "subject": "",
+      "body": "Hi {{firstName}},\n\nIn my experience the Revenue Sprint usually pays for itself in the first month, though it depends on your deal size.\n\nWorth 15 minutes?\n\nDev"
+    }
+  ]
+}

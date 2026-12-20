@@ -1,0 +1,14 @@
+{
+  "id": "tags-inside-spintax",
+  "description": "Merge tags inside spintax options",
+  "tags": [
+    "spintax",
+    "merge_tags"
+  ],
+  "steps": [
+    {
+      "subject": "a thought for {{companyName}}",
+      "body": "{Hi {{firstName}}|Hey {{firstName}}|{{firstName}}},\n\nYour post about hiring a VP of Sales caught my eye. I think a lot of teams hire the VP before the pipeline is there, and it usually makes the first two quarters rough.\n\nWe can have meetings on the calendar before they start.\n\nOpen to a short call?\n\nSarah"
+    }
+  ]
+}

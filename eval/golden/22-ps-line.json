@@ -1,0 +1,14 @@
+{
+  "id": "ps-line",
+  "description": "P.S. line with a link",
+  "tags": [
+    "ps",
+    "urls"
+  ],
+  "steps": [
+    {
+      "subject": "{{companyName}} pipeline",
+      "body": "Hi {{firstName}},\n\nWe book sales meetings for cybersecurity vendors with mid-market IT leaders. Most of our clients usually see first meetings within a month.\n\nOpen to a short call?\n\nAlex\n\nP.S. Here is a 2-minute overview: https://revcadence.com/v/cyber"
+    }
+  ]
+}

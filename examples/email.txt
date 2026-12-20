@@ -1,0 +1,12 @@
+Subject: {{firstName}}, dispatch idea for {{companyName}}
+
+{Hi|Hey|Hello} {{firstName}},
+
+I hope this email finds you well. I came across your impressive growth at {{companyName}} and wanted to reach out.
+
+In today's fast-paced freight landscape, brokers often struggle with manual carrier calls. FreightPilot leverages the power of automation to seamlessly match loads to carriers — ensuring your dispatchers stay focused on high-value work. Last quarter we helped one team cut call volume by 40%.
+
+Would you be open to a 15-minute call next week? You can grab time here: https://cal.com/dana-northbeam/15min
+
+Best,
+{{sendingAccountFirstName}}

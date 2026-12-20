@@ -1,0 +1,13 @@
+{
+  "id": "question-cta-only",
+  "description": "CTA is a single question line",
+  "tags": [
+    "cta"
+  ],
+  "steps": [
+    {
+      "subject": "{{companyName}}",
+      "body": "Hi {{firstName}},\n\nWe help property managers fill vacancies faster with targeted outreach to relocating employees.\n\nIs this on your radar for Q4?\n\nLiz"
+    }
+  ]
+}

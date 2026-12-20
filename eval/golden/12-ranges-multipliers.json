@@ -1,0 +1,13 @@
+{
+  "id": "ranges-multipliers",
+  "description": "Numeric ranges, multipliers and plus signs",
+  "tags": [
+    "numbers"
+  ],
+  "steps": [
+    {
+      "subject": "{{companyName}} reply rates",
+      "body": "Hi {{firstName}},\n\nTeams that switch to our sequences typically see 2x the reply rate and 3-5 demos a week. We support 500+ reps today.\n\nI might be off on your numbers, but it could be worth a test. Open to a pilot?\n\nChris"
+    }
+  ]
+}

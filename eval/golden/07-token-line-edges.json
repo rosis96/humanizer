@@ -1,0 +1,13 @@
+{
+  "id": "token-line-edges",
+  "description": "Tokens at the very start and end of lines",
+  "tags": [
+    "line_edges"
+  ],
+  "steps": [
+    {
+      "subject": "{{companyName}}",
+      "body": "{{firstName}},\n\nshort note from me\n{{personalized_line}}\nOur calendar is here if useful: https://calendly.com/revcadence-tom/20min\n{{sendingAccountFirstName}}"
+    }
+  ]
+}

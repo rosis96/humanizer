@@ -1,0 +1,26 @@
+{
+  "id": "sequence-4-step-spintax",
+  "description": "Four-step sequence with spintax and numbers",
+  "tags": [
+    "sequence",
+    "spintax"
+  ],
+  "steps": [
+    {
+      "subject": "{intro|quick intro} for {{companyName}}",
+      "body": "{Hi|Hey} {{firstName}},\n\nWe help B2B SaaS companies book demos with mid-market finance teams. Our clients typically see 12 to 20 demos a month.\n\nWorth a chat?\n\nRachel"
+    },
+    {
+      "subject": "",
+      "body": "{Hi|Hey} {{firstName}},\n\nFollowing up with a short case study: a FP&A software company went from 3 to 17 demos a month in Q1. Link: https://revcadence.com/cases/fpa\n\nCurious if that is relevant?\n\nRachel"
+    },
+    {
+      "subject": "",
+      "body": "Hi {{firstName}},\n\nI might be reaching the wrong person. Who handles pipeline at {{companyName}}?\n\nRachel"
+    },
+    {
+      "subject": "",
+      "body": "{{firstName}}, closing the loop. If pipeline becomes a priority, I am at rachel@revcadence.com.\n\nRachel"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "instantly-random",
+  "description": "Instantly native {{RANDOM | ...}} spintax",
+  "tags": [
+    "spintax",
+    "instantly"
+  ],
+  "steps": [
+    {
+      "subject": "{{RANDOM | quick question | idea}} for {{companyName}}",
+      "body": "{{RANDOM | Hi | Hey | Hello}} {{firstName}},\n\nWe help commercial cleaning companies win more office contracts in their metro. Most owners we talk to rely on referrals and want something steadier.\n\nWould a 15-minute call make sense?\n\n{{sendingAccountFirstName}}"
+    }
+  ]
+}

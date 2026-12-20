@@ -1,0 +1,13 @@
+{
+  "id": "soft-cta-no-question",
+  "description": "CTA without a question mark",
+  "tags": [
+    "cta"
+  ],
+  "steps": [
+    {
+      "subject": "resource for {{companyName}}",
+      "body": "Hi {{firstName}},\n\nWe put together a short guide on how manufacturers are winning distributor deals with outbound. Usually it takes about 10 minutes to read.\n\nLet me know if you want a copy.\n\nPaul"
+    }
+  ]
+}

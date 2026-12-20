@@ -1,0 +1,14 @@
+{
+  "id": "custom-variables",
+  "description": "Custom variables with underscores, spaces and digits",
+  "tags": [
+    "merge_tags",
+    "custom"
+  ],
+  "steps": [
+    {
+      "subject": "{{custom_subject_line}}",
+      "body": "Hi {{firstName}},\n\n{{custom_icebreaker}}\n\nWe help {{industry}} teams in {{city}} book more {{custom offer 2}} calls. Most of them usually start with one territory.\n\nWorth a look?\n\n{{sendingAccountFirstName}}"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "homoglyphs",
+  "description": "Cyrillic look-alike letters in input (sanitize)",
+  "tags": [
+    "sanitize",
+    "homoglyphs"
+  ],
+  "steps": [
+    {
+      "subject": "Idеa for {{companyName}}",
+      "body": "Hi {{firstName}},\n\nWе hеlp IT sеrvicе providеrs win morе managed contracts. Most MSP owners we talk to rely on referrals.\n\nWorth a chat?\n\nOmar"
+    }
+  ]
+}

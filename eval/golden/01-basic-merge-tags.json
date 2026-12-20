@@ -1,0 +1,13 @@
+{
+  "id": "basic-merge-tags",
+  "description": "Plain first-touch email with standard Instantly variables",
+  "tags": [
+    "merge_tags"
+  ],
+  "steps": [
+    {
+      "subject": "{{firstName}}, quick idea",
+      "body": "Hi {{firstName}},\n\nNoticed {{companyName}} just opened a second warehouse. Most 3PLs we work with usually hit a wall with carrier calls right around that point.\n\nWe help teams like yours automate the first round of outreach so dispatchers can focus on the hard loads.\n\nWorth a quick chat next week?\n\n{{sendingAccountFirstName}}"
+    }
+  ]
+}

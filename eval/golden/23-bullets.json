@@ -1,0 +1,13 @@
+{
+  "id": "bullets",
+  "description": "Email with a bullet list",
+  "tags": [
+    "bullets"
+  ],
+  "steps": [
+    {
+      "subject": "3 things for {{companyName}}",
+      "body": "Hi {{firstName}},\n\nHere is what we would do for {{companyName}} in the first month:\n- build a list of 2,000 target accounts\n- write and test 3 sequences\n- book the first meetings\n\nWorth a 20-minute call?\n\nMaya"
+    }
+  ]
+}

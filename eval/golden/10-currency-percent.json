@@ -1,0 +1,13 @@
+{
+  "id": "currency-percent",
+  "description": "Dollar amounts and percentages",
+  "tags": [
+    "numbers"
+  ],
+  "steps": [
+    {
+      "subject": "cutting {{companyName}} ad spend",
+      "body": "Hi {{firstName}},\n\nMost DTC brands we audit are spending $8,000 to $12,000 a month on ads that could be cut by 20% without losing sales. One client saved $2.5M last year.\n\nWorth a look at your account?\n\nJordan"
+    }
+  ]
+}

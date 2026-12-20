@@ -1,0 +1,13 @@
+{
+  "id": "emoji-unicode",
+  "description": "Emoji and accented names",
+  "tags": [
+    "unicode"
+  ],
+  "steps": [
+    {
+      "subject": "🚚 {{companyName}}",
+      "body": "Hi {{firstName}},\n\nWe helped a café chain in Montréal fill catering orders for corporate offices. Most owners we talk to usually want more weekday volume.\n\nWorth a quick call? 🙂\n\nJosé"
+    }
+  ]
+}

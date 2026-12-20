@@ -1,0 +1,13 @@
+{
+  "id": "spintax-greeting",
+  "description": "Simple spintax greeting and closer",
+  "tags": [
+    "spintax"
+  ],
+  "steps": [
+    {
+      "subject": "ops at {{companyName}}",
+      "body": "{Hi|Hey|Hello} {{firstName}},\n\nSaw your team is hiring two SDRs. Building outbound from scratch is slow, and most founders I talk to say the first 90 days are the hardest.\n\nWe run the whole thing for you: list, copy, sending, replies.\n\n{Open to a call?|Worth a chat?|Interested?}\n\n{{sendingAccountFirstName}}"
+    }
+  ]
+}

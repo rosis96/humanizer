@@ -1,0 +1,14 @@
+{
+  "id": "units-quarters-dates",
+  "description": "Units, quarters, dates and times",
+  "tags": [
+    "numbers",
+    "dates"
+  ],
+  "steps": [
+    {
+      "subject": "Q3 pipeline at {{companyName}}",
+      "body": "Hi {{firstName}},\n\nWe booked 14 meetings in 30 days for a staffing firm in Q2. I have time on March 14th at 2pm or 3/18 if you want to see how.\n\nDoes either slot work?\n\nPriya"
+    }
+  ]
+}

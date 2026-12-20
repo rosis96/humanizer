@@ -1,0 +1,14 @@
+{
+  "id": "long-over-cap",
+  "description": "Step 1 longer than the 125-word cap (lower bound waived)",
+  "tags": [
+    "length",
+    "over_cap"
+  ],
+  "steps": [
+    {
+      "subject": "{{companyName}} and the hiring push",
+      "body": "Hi {{firstName}},\n\nI noticed {{companyName}} has been hiring across sales and customer success over the last few months, which usually means the board wants pipeline growth this year. A lot of the revenue leaders we talk to in that spot are stuck choosing between hiring more SDRs, which takes months to ramp, and buying another tool that nobody has time to set up properly.\n\nWe sit in the middle. We run the outbound program end to end, from the target list to the copy to the replies, and hand your AEs qualified meetings. Most clients see the first booked calls within three weeks, and there is no long contract.\n\nIf that sounds useful, I would be happy to walk you through how we would approach your market specifically. Would a 20-minute call next week work, or should I send a short overview first?\n\nBest,\n{{sendingAccountFirstName}}"
+    }
+  ]
+}

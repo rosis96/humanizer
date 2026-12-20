@@ -1,0 +1,14 @@
+{
+  "id": "empty-subject",
+  "description": "Follow-up with an empty subject (Instantly threads it)",
+  "tags": [
+    "subject",
+    "follow_up"
+  ],
+  "steps": [
+    {
+      "subject": "",
+      "body": "Hi {{firstName}},\n\nBumping this up in case it got buried. I think the free audit might be useful even if the timing is not right.\n\nWant me to send it over?\n\n{{sendingAccountFirstName}}"
+    }
+  ]
+}

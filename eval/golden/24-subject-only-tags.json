@@ -1,0 +1,13 @@
+{
+  "id": "subject-only-tags",
+  "description": "Subject made only of tokens",
+  "tags": [
+    "subject"
+  ],
+  "steps": [
+    {
+      "subject": "{{firstName}} / {{companyName}}",
+      "body": "Hi {{firstName}},\n\nWe help accounting firms find business clients who need outsourced CFO work. Partners we talk to usually want fewer, bigger clients.\n\nCould we find 15 minutes this week?\n\nSam"
+    }
+  ]
+}

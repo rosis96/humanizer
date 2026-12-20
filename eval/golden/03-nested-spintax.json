@@ -1,0 +1,14 @@
+{
+  "id": "nested-spintax",
+  "description": "Nested spintax block with inner options",
+  "tags": [
+    "spintax",
+    "nested"
+  ],
+  "steps": [
+    {
+      "subject": "{{companyName}} + outbound",
+      "body": "{Hi {there|again}|Hey|Hello} {{firstName}},\n\nI run outbound for a handful of B2B software companies. We typically book 10 to 15 meetings a month per client.\n\nIf pipeline is a priority this quarter, happy to share how we do it.\n\nWorth 15 minutes?\n\nMike"
+    }
+  ]
+}
