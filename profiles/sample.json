@@ -1,0 +1,50 @@
+{
+  "id": "sample",
+  "clientName": "Northbeam Logistics",
+  "senderName": "Dana Ruiz",
+  "lockedPhrases": ["Northbeam", "Northbeam Logistics", "FreightPilot", "free 2-week pilot"],
+  "maxWords": 125,
+  "defaultMode": "full",
+  "tone": {
+    "warmAuthoritative": 2,
+    "formalConversational": 4,
+    "straightforwardPolite": 2,
+    "playfulSerious": 3
+  },
+  "readingLevel": { "min": 6, "max": 8 },
+  "sentenceLength": "mixed",
+  "firstPerson": true,
+  "contractions": true,
+  "signOff": "Dana",
+  "usesPhrases": ["honestly", "the short version", "worth a look", "no pressure either way", "we've seen"],
+  "neverUses": ["synergy", "circle back", "I hope you're well", "best-in-class", "revolutionize"],
+  "facts": [
+    "Northbeam works with mid-size freight brokers in the US.",
+    "FreightPilot is our load-matching tool."
+  ],
+  "samples": [
+    {
+      "type": "email",
+      "text": "Hey Marco,\n\nSaw you're opening a Dallas office. Congrats. The short version of what we do: FreightPilot matches loads to carriers before your team has to pick up the phone. Most brokers we talk to are drowning in manual calls, and honestly, that's the part we fix.\n\nWorth a look next week?\n\nDana"
+    },
+    {
+      "type": "linkedin_post",
+      "text": "Unpopular opinion: most freight tech fails because nobody asked a dispatcher what their Tuesday looks like. I spent a day riding along with one last month. She had 14 tabs open. We built FreightPilot for her, not for the board deck."
+    },
+    {
+      "type": "transcript",
+      "text": "I think the thing people get wrong is they assume brokers want more software. They don't, usually. They want fewer phone calls. I could be wrong, but in my experience the teams that win just kill busywork first and worry about dashboards later."
+    },
+    {
+      "type": "email",
+      "text": "Hi Priya,\n\nNo pressure either way, but I figured I'd share this. We've seen teams cut the back-and-forth with carriers pretty fast once matching is automated. Happy to send a two-minute video instead of a call if that's easier.\n\nDana",
+      "isHoldout": true
+    }
+  ],
+  "povQuotes": [
+    "They don't, usually. They want fewer phone calls.",
+    "I could be wrong, but in my experience the teams that win just kill busywork first.",
+    "Most freight tech fails because nobody asked a dispatcher what their Tuesday looks like."
+  ],
+  "notes": "Fictional sample profile for development. Replace with real client profiles in Phase 2."
+}
