@@ -1,0 +1,103 @@
+# Structural tells (regex). Any hit is a soft failure that triggers a retry and lowers humanScore.
+version: 1
+description: Sentence shapes LLMs over-produce.
+rules:
+  - id: st-contrastive-reframe
+    type: regex
+    pattern: "\\b(?:it's|it is|this is|that's|this isn't|it isn't)\\s+not\\s+(?:about\\s+|just\\s+)?[^.,;!?\\n]{1,40}[,;]\\s*(?:it's|it is|but|this is)\\b|\\b(?:it|this|that)\\s+isn't\\s+(?:about\\s+|just\\s+)?[^.,;!?\\n]{1,40}[,;]\\s*(?:it's|it is|but)\\b"
+    flags: i
+    severity: warn
+    reason: '"It''s not X, it''s Y" contrastive reframing is a top LLM tell.'
+    fix_hint: 'State Y directly. Drop the "not X" setup.'
+    examples:
+      match: ["It's not about volume, it's about fit.", "This isn't a tool, it's a team."]
+      nomatch: ["It's not ready yet.", 'We do volume and fit.']
+
+  - id: st-negative-parallelism
+    type: regex
+    pattern: '\bnot\s+(?:just\s+|only\s+|simply\s+)?[^.,;!?\n]{1,40},\s*but\b'
+    flags: i
+    severity: warn
+    reason: '"Not X, but Y" negative parallelism.'
+    fix_hint: 'Say what it is. Skip what it is not.'
+    examples:
+      match: ['We are not an agency, but a partner.']
+      nomatch: ['Not sure, so I asked.', 'not now but maybe later']
+
+  - id: st-not-only-but-also
+    type: regex
+    pattern: '\bnot only\b[^.!?\n]{1,80}\bbut(?:\s+also)?\b'
+    flags: i
+    severity: warn
+    reason: '"Not only... but also" is essay structure.'
+    fix_hint: 'Use two short sentences, or "and".'
+    examples:
+      match: ['It not only books calls but also qualifies them.']
+      nomatch: ['It books calls and qualifies them.']
+
+  - id: st-triplet-padding
+    type: regex
+    pattern: "\\b[\\w'-]+(?:\\s[\\w'-]+)?,\\s[\\w'-]+(?:\\s[\\w'-]+)?,?\\sand\\s[\\w'-]+"
+    flags: i
+    min_count: 2
+    severity: warn
+    reason: 'Repeated rule-of-three lists ("A, B, and C") read as padding.'
+    fix_hint: 'Use one list at most. Pick the one or two items that matter.'
+    examples:
+      match: ['Faster, cheaper, and better. Calls, demos, and deals.']
+      nomatch: ['Faster, cheaper, and better. That is it.']
+
+  - id: st-ing-tail
+    type: regex
+    pattern: ',\s(?:\w+ly\s)?(?:ensuring|highlighting|showcasing|underscoring|emphasizing|reflecting|enabling|allowing|fostering|driving|resulting in|contributing to|making it|helping you|giving you|leaving you)\b[^.!?\n]*[.!?]'
+    flags: i
+    severity: warn
+    reason: 'Superficial "-ing" tails (", ensuring...") tacked onto sentences.'
+    fix_hint: 'End the sentence earlier, or make the -ing part its own short sentence.'
+    examples:
+      match: ['We book the calls, ensuring your reps stay busy.', 'We run it end to end, helping you focus.']
+      nomatch: ['We book the calls. Your reps stay busy.']
+
+  - id: st-rhetorical-transition
+    type: regex
+    pattern: "(?:^|[.!?]\\s+)(?:the result|the catch|the kicker|the best part|the problem|the answer|the truth|the secret|the reason|the twist|the upside|why does this matter|what does this mean|so what|sound familiar|the bottom line)\\?"
+    flags: im
+    severity: warn
+    reason: 'Rhetorical-question transitions ("The result? ...") are an LLM rhythm tell.'
+    fix_hint: 'State it as a plain sentence.'
+    examples:
+      match: ['The result? More meetings.', 'We tried it. The catch? It took weeks.']
+      nomatch: ['What was the result?', 'Worth a chat?']
+
+  - id: st-copula-avoidance
+    type: regex
+    pattern: '\b(?:serves|served|serving)\s+as\b|\bstands\s+as\b|\bfunctions\s+as\b|\bacts\s+as\s+a\b'
+    flags: i
+    severity: warn
+    reason: 'Copula avoidance: "serves as" / "stands as" instead of "is".'
+    fix_hint: 'Say "is".'
+    examples:
+      match: ['This serves as a guide', 'It stands as proof']
+      nomatch: ['This is a guide']
+
+  - id: st-false-range
+    type: regex
+    pattern: "\\bfrom\\s+(?!\\[\\[)(?:[a-z][\\w'-]*\\s+){0,2}[a-z][\\w'-]*\\s+to\\s+(?!\\[\\[)(?:[a-z][\\w'-]*\\s+){0,2}[a-z][\\w'-]*,?\\s+(?:and|we|you|our|alike)\\b"
+    flags: i
+    severity: warn
+    reason: 'False ranges ("from startups to enterprises, we...") pad without information.'
+    fix_hint: 'Name who you actually work with.'
+    examples:
+      match: ['From startups to global enterprises, we help', 'from seed-stage founders to public companies alike']
+      nomatch: ['from [[T1]] to [[T2]] and back', 'We moved from email to calls.']
+
+  - id: st-hedging-stack
+    type: regex
+    pattern: '\b(?:could|might|may)\s+(?:potentially|possibly|perhaps)\b|\bperhaps\s+maybe\b|\bpossibly\s+might\b'
+    flags: i
+    severity: warn
+    reason: 'Stacked hedges ("could potentially") read as machine caution.'
+    fix_hint: 'Keep one hedge: "could" or "might".'
+    examples:
+      match: ['this could potentially help', 'it might possibly work']
+      nomatch: ['this could help']

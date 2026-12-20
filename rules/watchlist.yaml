@@ -1,0 +1,267 @@
+# Soft tells. A single use is allowed. The scorer fails the email when any one of these
+# appears twice, or when 3+ different ones appear in one email.
+version: 1
+description: Words LLMs over-use. Fine once, suspicious in clusters.
+rules:
+  - id: wl-pivotal
+    pattern: 'pivotal'
+    severity: warn
+    reason: 'LLM-favored intensifier.'
+    fix_hint: 'Say "key" or drop it.'
+    examples: { match: ['a pivotal moment'], nomatch: ['a key moment'] }
+
+  - id: wl-crucial
+    pattern: 'crucial'
+    severity: warn
+    reason: 'LLM-favored intensifier.'
+    fix_hint: 'Say "important" or drop it.'
+    examples: { match: ['crucial for growth'], nomatch: ['important for growth'] }
+
+  - id: wl-vital
+    pattern: 'vital'
+    severity: warn
+    reason: 'LLM-favored intensifier.'
+    fix_hint: 'Drop it or use a plain word.'
+    examples: { match: ['vital to your team'], nomatch: ['revitalize', 'vitals'] }
+
+  - id: wl-foster
+    type: regex
+    pattern: '\bfoster(?:s|ed|ing)?\b'
+    flags: i
+    severity: warn
+    reason: 'Corporate-speak verb.'
+    fix_hint: 'Say "build" or "grow".'
+    examples: { match: ['foster relationships'], nomatch: ['build relationships'] }
+
+  - id: wl-cultivate
+    type: regex
+    pattern: '\bcultivat(?:e|es|ed|ing)\b'
+    flags: i
+    severity: warn
+    reason: 'Corporate-speak verb.'
+    fix_hint: 'Say "build".'
+    examples: { match: ['cultivate pipeline'], nomatch: ['build pipeline'] }
+
+  - id: wl-garner
+    type: regex
+    pattern: '\bgarner(?:s|ed|ing)?\b'
+    flags: i
+    severity: warn
+    reason: 'Rare in speech, common in LLM text.'
+    fix_hint: 'Say "get".'
+    examples: { match: ['garner attention'], nomatch: ['get attention'] }
+
+  - id: wl-showcase
+    type: regex
+    pattern: '\bshowcas(?:e|es|ed|ing)\b'
+    flags: i
+    severity: warn
+    reason: 'LLM-favored verb.'
+    fix_hint: 'Say "show".'
+    examples: { match: ['showcase results'], nomatch: ['show results'] }
+
+  - id: wl-highlight-verb
+    type: regex
+    pattern: '\bhighlight(?:s|ed|ing)\b|\b(?:to|will|we|I|can|could|would|should|helps?|just) highlight\b'
+    flags: i
+    severity: warn
+    reason: '"Highlight" as a verb is an LLM tell.'
+    fix_hint: 'Say "show" or "point out".'
+    examples: { match: ['This highlights the gap', 'I wanted to highlight'], nomatch: ['the highlight of my week'] }
+
+  - id: wl-enhance
+    type: regex
+    pattern: '\benhanc(?:e|es|ed|ing|ement)\b'
+    flags: i
+    severity: warn
+    reason: 'Vague improvement verb.'
+    fix_hint: 'Say "improve" or say what changes.'
+    examples: { match: ['enhance your outreach'], nomatch: ['improve your outreach'] }
+
+  - id: wl-elevate
+    type: regex
+    pattern: '\belevat(?:e|es|ed|ing)\b'
+    flags: i
+    severity: warn
+    reason: 'Hype verb.'
+    fix_hint: 'Say "improve" or drop it.'
+    examples: { match: ['elevate your brand'], nomatch: ['elevator pitch'] }
+
+  - id: wl-empower
+    type: regex
+    pattern: '\bempower(?:s|ed|ing|ment)?\b'
+    flags: i
+    severity: warn
+    reason: 'Corporate-speak verb.'
+    fix_hint: 'Say "help" or "let".'
+    examples: { match: ['empower your reps'], nomatch: ['help your reps', 'power tools'] }
+
+  - id: wl-harness
+    type: regex
+    pattern: '\bharness(?:es|ed|ing)?\b'
+    flags: i
+    severity: warn
+    reason: 'LLM-favored verb.'
+    fix_hint: 'Say "use".'
+    examples: { match: ['harness data'], nomatch: ['use data'] }
+
+  - id: wl-holistic
+    pattern: 'holistic'
+    severity: warn
+    reason: 'Buzzword.'
+    fix_hint: 'Say "full" or "end-to-end", or drop it.'
+    examples: { match: ['a holistic approach'], nomatch: ['a full approach'] }
+
+  - id: wl-robust
+    pattern: 'robust'
+    severity: warn
+    reason: 'Buzzword.'
+    fix_hint: 'Say "solid" or "strong", or drop it.'
+    examples: { match: ['a robust pipeline'], nomatch: ['a solid pipeline'] }
+
+  - id: wl-seamless
+    type: regex
+    pattern: '\bseamless(?:ly)?\b'
+    flags: i
+    severity: warn
+    reason: 'Marketing buzzword.'
+    fix_hint: 'Say "easy" or "smooth", or drop it.'
+    examples: { match: ['seamless integration', 'works seamlessly'], nomatch: ['easy integration'] }
+
+  - id: wl-streamline
+    type: regex
+    pattern: '\bstreamlin(?:e|es|ed|ing)\b'
+    flags: i
+    severity: warn
+    reason: 'Buzzword.'
+    fix_hint: 'Say "simplify" or "speed up".'
+    examples: { match: ['streamline your process'], nomatch: ['simplify your process'] }
+
+  - id: wl-supercharge
+    type: regex
+    pattern: '\bsupercharg(?:e|es|ed|ing)\b'
+    flags: i
+    severity: warn
+    reason: 'Hype verb.'
+    fix_hint: 'Say what actually improves.'
+    examples: { match: ['supercharge your sales'], nomatch: ['grow your sales'] }
+
+  - id: wl-boast
+    type: regex
+    pattern: '\bboast(?:s|ed|ing)?\b'
+    flags: i
+    severity: warn
+    reason: 'LLM copula avoidance ("boasts a...").'
+    fix_hint: 'Say "has".'
+    examples: { match: ['the platform boasts 50 integrations'], nomatch: ['the platform has 50 integrations'] }
+
+  - id: wl-vibrant
+    pattern: 'vibrant'
+    severity: warn
+    reason: 'Ornamental adjective.'
+    fix_hint: 'Drop it.'
+    examples: { match: ['a vibrant community'], nomatch: ['an active community'] }
+
+  - id: wl-realm
+    pattern: 'realm'
+    severity: warn
+    reason: 'Ornamental noun.'
+    fix_hint: 'Say "area" or "space".'
+    examples: { match: ['in the realm of sales'], nomatch: ['in sales'] }
+
+  - id: wl-interplay
+    pattern: 'interplay'
+    severity: warn
+    reason: 'Academic-sounding noun.'
+    fix_hint: 'Say "how X and Y affect each other", or drop it.'
+    examples: { match: ['the interplay between'], nomatch: ['how they connect'] }
+
+  - id: wl-intricate
+    type: regex
+    pattern: '\bintricat(?:e|ies|ely)\b'
+    flags: i
+    severity: warn
+    reason: 'Ornamental adjective.'
+    fix_hint: 'Say "complex" or "detailed".'
+    examples: { match: ['intricate workflows'], nomatch: ['complex workflows'] }
+
+  - id: wl-synergy
+    type: regex
+    pattern: '\bsynerg(?:y|ies|istic)\b'
+    flags: i
+    severity: warn
+    reason: 'Buzzword.'
+    fix_hint: 'Drop it.'
+    examples: { match: ['real synergy'], nomatch: ['a good fit'] }
+
+  - id: wl-stakeholders
+    type: regex
+    pattern: '\bstakeholders?\b'
+    flags: i
+    severity: warn
+    reason: 'Corporate-speak.'
+    fix_hint: 'Name who you mean: "your team", "your VP of Sales".'
+    examples: { match: ['key stakeholders'], nomatch: ['your team'] }
+
+  - id: wl-actionable-insights
+    pattern: 'actionable insights'
+    severity: warn
+    reason: 'Buzzword phrase.'
+    fix_hint: 'Say what they will actually learn.'
+    examples: { match: ['actionable insights from your data'], nomatch: ['what is working'] }
+
+  - id: wl-very
+    pattern: 'very'
+    severity: warn
+    reason: 'Weak intensifier.'
+    fix_hint: 'Drop it or pick a stronger word.'
+    examples: { match: ['very helpful'], nomatch: ['every rep'] }
+
+  - id: wl-truly
+    pattern: 'truly'
+    severity: warn
+    reason: 'Weak intensifier.'
+    fix_hint: 'Drop it.'
+    examples: { match: ['truly unique'], nomatch: ['true story'] }
+
+  - id: wl-incredibly
+    pattern: 'incredibly'
+    severity: warn
+    reason: 'Weak intensifier.'
+    fix_hint: 'Drop it.'
+    examples: { match: ['incredibly fast'], nomatch: ['incredible'] }
+
+  - id: wl-remarkably
+    pattern: 'remarkably'
+    severity: warn
+    reason: 'Weak intensifier.'
+    fix_hint: 'Drop it.'
+    examples: { match: ['remarkably simple'], nomatch: ['remark'] }
+
+  - id: wl-moreover
+    pattern: 'moreover'
+    severity: warn
+    reason: 'Essay transition nobody uses in email.'
+    fix_hint: 'Drop it or say "also".'
+    examples: { match: ['Moreover, we'], nomatch: ['More, over'] }
+
+  - id: wl-furthermore
+    pattern: 'furthermore'
+    severity: warn
+    reason: 'Essay transition.'
+    fix_hint: 'Drop it or say "also".'
+    examples: { match: ['Furthermore, it'], nomatch: ['further down'] }
+
+  - id: wl-additionally
+    pattern: 'additionally'
+    severity: warn
+    reason: 'Essay transition.'
+    fix_hint: 'Drop it or say "also".'
+    examples: { match: ['Additionally, we'], nomatch: ['in addition'] }
+
+  - id: wl-that-said
+    pattern: 'that said'
+    severity: warn
+    reason: 'LLM pivot phrase.'
+    fix_hint: 'Say "but" or drop it.'
+    examples: { match: ['That said, it works'], nomatch: ['that is what she said?'] }

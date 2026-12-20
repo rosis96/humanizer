@@ -1,0 +1,43 @@
+# Extra tells seen in OpenAI GPT-4.1 output. Loaded only when the rewrite model is openai/gpt-4.1.
+# Grow this list with scripts/slop-mine.ts (Phase 4).
+version: 1
+model: openai/gpt-4.1
+watchlist:
+  - id: wl-gpt41-tailored
+    type: regex
+    pattern: '\btailor(?:ed|s|ing)?\b'
+    flags: i
+    severity: warn
+    reason: 'GPT-4.1 reaches for "tailored" constantly.'
+    fix_hint: 'Say "built for you" or say what is custom.'
+    examples: { match: ['tailored outreach'], nomatch: ['custom outreach'] }
+
+  - id: wl-gpt41-cutting-edge
+    pattern: 'cutting-edge'
+    severity: warn
+    reason: 'Hype adjective.'
+    fix_hint: 'Drop it.'
+    examples: { match: ['cutting-edge tools'], nomatch: ['new tools'] }
+
+  - id: wl-gpt41-ever-evolving
+    pattern: 'ever-evolving'
+    severity: warn
+    reason: 'Filler adjective.'
+    fix_hint: 'Drop it.'
+    examples: { match: ['the ever-evolving market'], nomatch: ['the market'] }
+
+  - id: wl-gpt41-navigate
+    type: regex
+    pattern: '\bnavigat(?:e|es|ed|ing)\s+(?:the\s+)?(?:complexities|challenges)\b'
+    flags: i
+    severity: warn
+    reason: '"Navigate the complexities" is a GPT phrase.'
+    fix_hint: 'Say "deal with" or "handle".'
+    examples: { match: ['navigate the complexities of outbound'], nomatch: ['handle outbound'] }
+
+  - id: wl-gpt41-transformative
+    pattern: 'transformative'
+    severity: warn
+    reason: 'Hype adjective.'
+    fix_hint: 'Drop it.'
+    examples: { match: ['transformative results'], nomatch: ['real results'] }

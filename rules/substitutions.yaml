@@ -1,0 +1,106 @@
+# Deterministic auto-fixes applied by code (no LLM). Each one is logged in the run report.
+# replacement supports $1-style groups. "" deletes the match. Case of the first letter is preserved.
+version: 1
+description: Safe filler substitutions and chatbot-artifact removal.
+rules:
+  - id: sub-in-order-to
+    pattern: 'in order to'
+    replacement: 'to'
+    severity: warn
+    reason: 'Filler.'
+    fix_hint: 'Say "to".'
+    examples: { match: ['in order to book calls'], nomatch: ['to book calls'] }
+
+  - id: sub-due-to-the-fact-that
+    pattern: 'due to the fact that'
+    replacement: 'because'
+    severity: warn
+    reason: 'Filler.'
+    fix_hint: 'Say "because".'
+    examples: { match: ['due to the fact that you'], nomatch: ['because you'] }
+
+  - id: sub-utilize
+    type: regex
+    pattern: '\butiliz(e|es|ed|ing)\b'
+    flags: i
+    replacement: 'us$1'
+    severity: warn
+    reason: 'Inflated verb.'
+    fix_hint: 'Say "use".'
+    examples: { match: ['we utilize', 'utilizing data'], nomatch: ['we use'] }
+
+  - id: sub-utilization
+    pattern: 'utilization'
+    replacement: 'use'
+    severity: warn
+    reason: 'Inflated noun.'
+    fix_hint: 'Say "use".'
+    examples: { match: ['better utilization'], nomatch: ['better use'] }
+
+  - id: sub-at-this-point-in-time
+    pattern: 'at this point in time'
+    replacement: 'now'
+    severity: warn
+    reason: 'Filler.'
+    fix_hint: 'Say "now".'
+    examples: { match: ['at this point in time we'], nomatch: ['now we'] }
+
+  - id: sub-has-the-ability-to
+    type: regex
+    pattern: '\b(?:has|have) the ability to\b'
+    flags: i
+    replacement: 'can'
+    severity: warn
+    reason: 'Filler.'
+    fix_hint: 'Say "can".'
+    examples: { match: ['it has the ability to', 'they have the ability to'], nomatch: ['it can'] }
+
+  - id: sub-strip-hope-this-helps
+    type: regex
+    pattern: ' ?\bI hope this helps\b[^.!?\n]*[.!?]?'
+    flags: i
+    replacement: ''
+    severity: warn
+    reason: 'Chatbot artifact.'
+    fix_hint: 'Remove it.'
+    examples: { match: ['Thanks. I hope this helps!'], nomatch: ['Thanks!'] }
+
+  - id: sub-strip-certainly
+    type: regex
+    pattern: '\b(?:Certainly|Absolutely|Of course)! ?'
+    flags: i
+    replacement: ''
+    severity: warn
+    reason: 'Chatbot artifact.'
+    fix_hint: 'Remove it.'
+    examples: { match: ['Certainly! Here it is'], nomatch: ['certainly helps'] }
+
+  - id: sub-strip-great-question
+    type: regex
+    pattern: '\bGreat question[!.,]? ?'
+    flags: i
+    replacement: ''
+    severity: warn
+    reason: 'Chatbot artifact.'
+    fix_hint: 'Remove it.'
+    examples: { match: ['Great question! So'], nomatch: ['great quarter'] }
+
+  - id: sub-strip-like-me-to
+    type: regex
+    pattern: " ?\\bLet me know if you(?:'d| would) like me to\\b[^.!?\\n]*[.!?]?"
+    flags: i
+    replacement: ''
+    severity: warn
+    reason: 'Chatbot offer.'
+    fix_hint: 'Remove it.'
+    examples: { match: ["Let me know if you'd like me to tweak it."], nomatch: ['Let me know if Tuesday works.'] }
+
+  - id: sub-strip-here-is-version
+    type: regex
+    pattern: "^here(?:'s| is) (?:a|the|your) (?:rewritten|revised|humanized|updated|improved) (?:version|email|draft)[^\\n]*\\n?"
+    flags: im
+    replacement: ''
+    severity: warn
+    reason: 'Chatbot preamble.'
+    fix_hint: 'Remove it.'
+    examples: { match: ["Here's a revised version:"], nomatch: ["Here's the deck"] }

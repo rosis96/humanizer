@@ -1,0 +1,199 @@
+# Zero tolerance. Any match fails the hard-banned validator (retry, then block).
+# Keep this list lean (~20-30). Softer tells go in watchlist.yaml.
+version: 1
+description: Phrases that instantly read as AI-written or chatbot output.
+rules:
+  - id: hb-delve
+    type: regex
+    pattern: '\bdelv(?:e|es|ed|ing)\b'
+    flags: i
+    severity: block
+    reason: '"Delve" is one of the most over-used LLM words.'
+    fix_hint: 'Say "look at" or "dig into", or drop it.'
+    examples:
+      match: ['Let me delve into your pipeline', 'We delved deep']
+      nomatch: ['We looked at your pipeline']
+
+  - id: hb-tapestry
+    pattern: 'tapestry'
+    severity: block
+    reason: 'Ornamental metaphor typical of LLM prose.'
+    fix_hint: 'Use a plain word, or say the actual thing.'
+    examples:
+      match: ['a rich tapestry of tools']
+      nomatch: ['a mix of tools']
+
+  - id: hb-testament
+    pattern: 'testament'
+    severity: block
+    reason: '"A testament to" is an LLM cliche.'
+    fix_hint: 'Say what it shows: "it shows", "it proves".'
+    examples:
+      match: ['a testament to your growth']
+      nomatch: ['it shows your growth']
+
+  - id: hb-in-todays-x
+    type: regex
+    pattern: "\\bin today's\\s+[\\w-]+"
+    flags: i
+    severity: block
+    reason: '"In today''s fast-paced world" style openers are pure filler.'
+    fix_hint: 'Cut the scene-setting and start with the point.'
+    examples:
+      match: ["In today's fast-paced market", "in today's world"]
+      nomatch: ['Today we shipped it']
+
+  - id: hb-the-x-landscape
+    type: regex
+    pattern: '\bthe\s+(?:[\w-]+\s+){0,2}landscape\b'
+    flags: i
+    severity: block
+    reason: '"The B2B landscape" is filler.'
+    fix_hint: 'Name the actual market or drop it.'
+    examples:
+      match: ['the B2B sales landscape', 'the landscape']
+      nomatch: ['a landscaping company in Austin']
+
+  - id: hb-important-to-note
+    type: regex
+    pattern: "\\b(?:it's|it is) important to note\\b"
+    flags: i
+    severity: block
+    reason: 'Throat-clearing phrase common in LLM output.'
+    fix_hint: 'Just state the thing.'
+    examples:
+      match: ["It's important to note that", 'it is important to note']
+      nomatch: ['Worth knowing:']
+
+  - id: hb-hope-finds-you-well
+    type: regex
+    pattern: '\b(?:I\s+)?hope\s+(?:this|my|the)\s+(?:email\s+|message\s+|note\s+)?finds\s+you\s+well\b'
+    flags: i
+    severity: block
+    reason: 'The most recognized empty cold-email opener.'
+    fix_hint: 'Open with something specific to them, or with the reason you are writing.'
+    examples:
+      match: ['I hope this email finds you well.', 'I hope this finds you well', 'Hope this message finds you well']
+      nomatch: ['Hope the launch went well']
+
+  - id: hb-game-changer
+    type: regex
+    pattern: '\bgame[- ]?chang(?:er|ers|ing)\b'
+    flags: i
+    severity: block
+    reason: 'Hype word.'
+    fix_hint: 'Say what actually changes and by how much (only if the input says so).'
+    examples:
+      match: ['a real game-changer', 'game changing results']
+      nomatch: ['it changed the game plan']
+
+  - id: hb-unlock-potential
+    type: regex
+    pattern: '\bunlock(?:s|ed|ing)?\s+(?:the\s+|your\s+|their\s+)?(?:full\s+)?potential\b'
+    flags: i
+    severity: block
+    reason: 'Hype phrase.'
+    fix_hint: 'Say the concrete outcome instead.'
+    examples:
+      match: ['unlock the potential of outbound', 'unlock your full potential']
+      nomatch: ['unlock the door']
+
+  - id: hb-leverage-the-power
+    type: regex
+    pattern: '\bleverag(?:e|es|ed|ing)\s+the\s+power\s+of\b'
+    flags: i
+    severity: block
+    reason: 'Inflated phrasing.'
+    fix_hint: 'Say "use".'
+    examples:
+      match: ['leverage the power of AI']
+      nomatch: ['use AI']
+
+  - id: hb-lets-dive-in
+    type: regex
+    pattern: "\\blet's\\s+dive\\s+(?:right\\s+)?in(?:to)?\\b"
+    flags: i
+    severity: block
+    reason: 'Chatbot transition.'
+    fix_hint: 'Drop it.'
+    examples:
+      match: ["Let's dive in", "let's dive right into it"]
+      nomatch: ['We dove into the data']
+
+  - id: hb-end-of-the-day
+    pattern: 'at the end of the day'
+    severity: block
+    reason: 'Cliche filler.'
+    fix_hint: 'Drop it or say "in the end".'
+    examples:
+      match: ['At the end of the day, results matter']
+      nomatch: ['By Friday, results matter']
+
+  - id: hb-look-no-further
+    pattern: 'look no further'
+    severity: block
+    reason: 'Ad-copy cliche.'
+    fix_hint: 'Drop it.'
+    examples:
+      match: ['Look no further than RevCadence']
+      nomatch: ['Look at this']
+
+  - id: hb-chatbot-hope-this-helps
+    pattern: 'I hope this helps'
+    severity: block
+    reason: 'Chatbot artifact left in the copy.'
+    fix_hint: 'Remove it.'
+    examples:
+      match: ['I hope this helps!']
+      nomatch: ['I hope the team likes it']
+
+  - id: hb-chatbot-certainly
+    type: regex
+    pattern: '\b(?:Certainly|Absolutely|Of course)!'
+    flags: i
+    severity: block
+    reason: 'Chatbot artifact left in the copy.'
+    fix_hint: 'Remove it.'
+    examples:
+      match: ['Certainly! Here is the email', 'Absolutely! Happy to']
+      nomatch: ['It certainly helps']
+
+  - id: hb-chatbot-great-question
+    pattern: 'great question'
+    severity: block
+    reason: 'Chatbot artifact.'
+    fix_hint: 'Remove it.'
+    examples:
+      match: ['Great question!']
+      nomatch: ['a great quarter']
+
+  - id: hb-chatbot-like-me-to
+    type: regex
+    pattern: "\\blet me know if you(?:'d| would) like me to\\b"
+    flags: i
+    severity: block
+    reason: 'Chatbot offer left in the copy.'
+    fix_hint: 'Remove it.'
+    examples:
+      match: ["Let me know if you'd like me to adjust the tone"]
+      nomatch: ['Let me know if Tuesday works']
+
+  - id: hb-chatbot-as-an-ai
+    pattern: 'as an AI'
+    severity: block
+    reason: 'Chatbot artifact.'
+    fix_hint: 'Remove it.'
+    examples:
+      match: ['As an AI language model']
+      nomatch: ['as an agency']
+
+  - id: hb-chatbot-here-is-version
+    type: regex
+    pattern: "\\bhere(?:'s| is) (?:a|the|your) (?:rewritten|revised|humanized|updated|improved) (?:version|email|draft)\\b"
+    flags: i
+    severity: block
+    reason: 'Chatbot preamble left in the copy.'
+    fix_hint: 'Output only the email itself.'
+    examples:
+      match: ["Here's a revised version of your email:"]
+      nomatch: ["Here's the case study"]

@@ -1,0 +1,112 @@
+# Cold-email opener and closer tells. position: opener = first 2 body lines after the greeting,
+# closer = last 3 body lines, any = anywhere. Soft: triggers a retry and lowers humanScore.
+version: 1
+description: Openers and closers every prospect has seen a thousand times.
+rules:
+  - id: ce-came-across-impressive
+    type: regex
+    pattern: '\bI\s+came\s+across\s+your\s+(?:impressive|amazing|incredible|inspiring)\b'
+    flags: i
+    position: any
+    severity: warn
+    reason: 'Flattery opener every prospect ignores.'
+    fix_hint: 'Mention one specific, real observation from the input, or skip the compliment.'
+    examples:
+      match: ['I came across your impressive profile']
+      nomatch: ['I saw you are hiring SDRs']
+
+  - id: ce-quick-question-opener
+    type: regex
+    pattern: '^(?:just\s+a\s+|a\s+)?quick\s+question\b'
+    flags: i
+    position: opener
+    severity: warn
+    reason: '"Quick question" as an opener is a worn-out pattern.'
+    fix_hint: 'Ask the actual question, or open with the reason you are writing.'
+    examples:
+      match: ['Quick question for you.', 'Just a quick question:']
+      nomatch: ['Is outbound on your plate this quarter?']
+
+  - id: ce-circling-back
+    type: regex
+    pattern: '\b(?:just\s+)?circling\s+back\b'
+    flags: i
+    position: any
+    severity: warn
+    reason: 'Empty follow-up phrase.'
+    fix_hint: 'Add something new in the follow-up instead of announcing it.'
+    examples:
+      match: ['Just circling back on this']
+      nomatch: ['One more idea on this']
+
+  - id: ce-just-following-up
+    type: regex
+    pattern: '\bjust\s+(?:following\s+up|checking\s+in|bumping\s+this)\b'
+    flags: i
+    position: any
+    severity: warn
+    reason: 'Empty follow-up phrase.'
+    fix_hint: 'Lead with the new point.'
+    examples:
+      match: ['Just following up on my last note', 'just checking in']
+      nomatch: ['Following my last note, one more idea']
+
+  - id: ce-wanted-to-reach-out
+    type: regex
+    pattern: '\bI\s+(?:just\s+)?wanted\s+to\s+reach\s+out\b'
+    flags: i
+    position: any
+    severity: warn
+    reason: 'Announces the email instead of saying something.'
+    fix_hint: 'Start with the point.'
+    examples:
+      match: ['I wanted to reach out because', 'I just wanted to reach out']
+      nomatch: ['Writing because you are hiring SDRs']
+
+  - id: ce-touch-base
+    type: regex
+    pattern: '\btouch(?:ing)?\s+base\b'
+    flags: i
+    position: any
+    severity: warn
+    reason: 'Corporate filler.'
+    fix_hint: 'Say "talk" or "chat".'
+    examples:
+      match: ['love to touch base', 'touching base']
+      nomatch: ['love to chat']
+
+  - id: ce-thoughts-closer
+    type: regex
+    pattern: '^thoughts\??$'
+    flags: i
+    position: closer
+    severity: warn
+    reason: '"Thoughts?" as a closer is low-effort engagement bait.'
+    fix_hint: 'Ask a specific yes/no question tied to the offer.'
+    examples:
+      match: ['Thoughts?']
+      nomatch: ['Worth a 15-minute call?']
+
+  - id: ce-fake-familiarity
+    type: regex
+    pattern: "^(?:hope\\s+(?:you're|you\\s+are)\\s+(?:doing\\s+)?(?:well|great|good)|hope\\s+your\\s+(?:week|day|quarter|month)\\s+is\\s+going\\s+(?:well|great)|long\\s+time\\s+no\\s+(?:see|talk)|it's\\s+been\\s+a\\s+while|as\\s+promised)\\b"
+    flags: i
+    position: opener
+    severity: warn
+    reason: 'Fake-familiarity opener to a stranger.'
+    fix_hint: 'Cold emails go to strangers. Open with the reason you are writing.'
+    examples:
+      match: ["Hope you're doing well!", 'Hope your week is going great.', 'As promised, here it is']
+      nomatch: ['Saw your post on hiring SDRs.']
+
+  - id: ce-engagement-bait-closer
+    type: regex
+    pattern: '\b(?:would\s+love\s+to\s+hear\s+your\s+thoughts|does\s+that\s+resonate|does\s+this\s+resonate|make\s+sense\?|let\s+me\s+know\s+your\s+thoughts)\b'
+    flags: i
+    position: closer
+    severity: warn
+    reason: 'Vague engagement-bait closer.'
+    fix_hint: 'Close with one concrete ask (a call, a yes/no, a reply).'
+    examples:
+      match: ['Would love to hear your thoughts!', 'Does that resonate?']
+      nomatch: ['Open to a 15-minute call Thursday?']
