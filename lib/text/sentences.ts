@@ -33,7 +33,7 @@ export function sentences(text: string, skipFrame = false): string[] {
   const out: string[] = [];
   for (const line of lines(text)) {
     if (skipFrame && isFrameLine(line)) continue;
-    const parts = line.split(/(?<=[.!?])\s+(?=["'(\[]?[\p{Lu}\p{N}[])/u);
+    const parts = line.split(/(?<=[.!?])\s+(?=["'([]?[\p{Lu}\p{N}[])/u);
     for (const p of parts) {
       const s = p.trim();
       if (s) out.push(s);

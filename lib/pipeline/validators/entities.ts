@@ -14,11 +14,11 @@ const COMMON = new Set(
 );
 
 // Capitalized words joined by spaces (or of/and/&/the/for), within one line.
-const NAME_RE = /\b[A-Z][\w'&.-]*(?:[ \t]+(?:(?:of|and|&|the|for|de)[ \t]+)?[A-Z][\w'&.-]*)+/g;
+const NAME_RE = /\b[A-Z][\w'&-]*(?:[ \t]+(?:(?:of|and|&|the|for|de)[ \t]+)?[A-Z][\w'&-]*)+/g;
 
 export function findNewEntities(ctx: ValidationContext): string[] {
   const allowed = `${fullText(ctx.input)}\n${profileFactText(ctx.profile)}`.toLowerCase();
-  const allowedWords = new Set(allowed.match(/[\w'&.-]+/g) ?? []);
+  const allowedWords = new Set(allowed.match(/[\w'&-]+/g) ?? []);
   // Markers break names apart so "Hi [[T1]] Best" can't join "Hi" and "Best".
   const text = fullText(ctx.candidate).replace(/\[\[T\d+\]\]/g, ' ; ');
   const found: string[] = [];

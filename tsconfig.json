@@ -11,9 +11,7 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "noEmit": true,
-    "baseUrl": ".",
-    "paths": { "@/*": ["./*"] }
+    "noEmit": true
   },
   "include": ["lib", "scripts", "eval", "*.ts"],
   "exclude": ["node_modules"]
