@@ -4,7 +4,7 @@ Rewrites AI-drafted cold emails so they read like a specific real person wrote t
 
 **The LLM writes, the code enforces.** Every candidate goes through deterministic auto-fixes, hard gates and a soft `humanScore`, with up to 3 targeted retries. Anything that still fails a hard gate is dropped or shown as **BLOCKED**, never shipped quietly.
 
-> Status: **Phase 1 (core pipeline, CLI)** is done. Phase 2 (DB, voice profiles, POV extraction, more providers), Phase 3 (web UI, Railway) and Phase 4 (eval loop) come next.
+> Status: **Phase 1 (core pipeline, CLI)** and **Phase 2 (Postgres, voice profiles, diverse exemplars, POV extraction)** are done. Phase 3 (web UI, Railway) and Phase 4 (eval loop) come next. Providers are OpenAI-only for now (the interface is ready for Anthropic/Gemini/OpenRouter).
 
 ## Setup (Windows, PowerShell)
 
@@ -48,6 +48,36 @@ Output: ranked variants with subject, body, `humanScore`, every check (✓ passe
 
 Each run writes a log (prompt, raw model output, report) to `runs/` (gitignored). Logs older than `RUN_LOG_RETENTION_DAYS` (default 90) are deleted on the next run, or with `npm run runs:cleanup`.
 
+## Database and voice profiles (Phase 2)
+
+Voice profiles, samples and POV caches live in Postgres. Locally that's Docker; on Railway it's the managed Postgres.
+
+```powershell
+npm run db:up          # start Postgres (docker compose)
+npm run db:generate    # generate the Prisma client
+npm run db:migrate     # create the schema
+npm run db:seed        # import profiles/*.json into the DB (and embed samples)
+# offline, no key: npm run db:seed -- --preset offline
+
+# Humanize using a DB profile instead of a JSON file:
+npm run humanize -- --file examples/email.txt --profile-id <id>
+```
+
+`db:seed` prints each profile's id. `--profile` (JSON file) and `--profile-id` (DB) are interchangeable; both validate through the same schema.
+
+**Diverse exemplars.** When samples carry embeddings, the prompt builder picks the 2–4 most *different* samples by embedding distance (farthest-first), so the model copies the voice, not one topic. Without embeddings it falls back to the Phase 1 round-robin.
+
+**POV extraction.** Pull a person's opinions, hedges and stories from their transcript samples and cache them:
+
+```powershell
+npm run extract-pov -- --profile-id <id>          # uses the OpenAI extract model
+npm run extract-pov -- --profile-id <id> --force  # ignore the cache and re-extract
+```
+
+The cached quotes are then fed into every rewrite for that profile, with an instruction to preserve their certainty ("usually" never becomes "always"). Hand-written `povQuotes` in a JSON profile still work as a fallback.
+
+> The Prisma-backed `lib/db/` layer needs a generated client, so `npm run typecheck` (base) skips it; run `npm run typecheck:db` (or `npm run ci:db`) after `npm run db:generate` to check it. The pure row↔profile mapping in `lib/db/assemble.ts` is covered by the normal tests.
+
 ## Environment variables
 
 | Variable | Required | Default | Purpose |
@@ -56,6 +86,7 @@ Each run writes a log (prompt, raw model output, report) to `runs/` (gitignored)
 | `HUMANIZER_PRESET` | no | `default` | Preset used when `--preset` is not given |
 | `RUN_LOG_DIR` | no | `runs` | Where run logs are written |
 | `RUN_LOG_RETENTION_DAYS` | no | `90` | Days to keep run logs |
+| `DATABASE_URL` | for DB profiles | | Postgres connection (matches `docker-compose.yml`; the managed URL on Railway) |
 
 ## Model presets
 
@@ -113,20 +144,24 @@ The golden set is in `eval/golden/*.json`: 33 realistic fake emails and sequence
 ## Project layout
 
 ```
-lib/pipeline/   sanitize, protect (+restore), promptBuilder, rewrite, autofix,
-                validators/ (hard gates), scorer/ (soft metrics), retryFeedback,
-                rank, orchestrator (the only module that wires stages), deps, profile
+lib/pipeline/   sanitize, protect (+restore), promptBuilder, exemplars (diverse selection),
+                pov (transcript extraction), rewrite, autofix, validators/ (hard gates),
+                scorer/ (soft metrics), retryFeedback, rank, orchestrator (the only module
+                that wires stages), deps, profile
+lib/db/         Prisma client, repo (clients/profiles/samples/POV), assemble (pure row↔profile)
 lib/llm/        provider interface, OpenAI adapter, mock, registry, pricing
 lib/embeddings/ OpenAI + mock embeddings, cosine
 lib/rules/      zod schema and loader
 lib/eval/       golden set and integrity check
+prisma/         schema.prisma (Client, VoiceProfile, VoiceSample, PovExtract, Run, Variant, …)
 config/         models.yaml (presets, thresholds, prices)
-prompts/        versioned prompt templates (rewrite-full, rewrite-light, retry)
+prompts/        versioned prompt templates (rewrite-full, rewrite-light, retry, extract-pov)
 rules/          YAML rule sets
-profiles/       voice profiles (JSON in Phase 1; DB in Phase 2)
+profiles/       voice profiles (JSON; imported into the DB by db:seed)
 eval/golden/    golden set
-scripts/        humanize, rules-lint, eval-integrity, runs-cleanup
+scripts/        humanize, extract-pov, db-seed, rules-lint, eval-integrity, runs-cleanup
 examples/       sample inputs
+docker-compose.yml  local Postgres
 ```
 
 See `DECISIONS.md` for the choices made where the spec left room.

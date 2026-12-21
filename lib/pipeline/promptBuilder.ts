@@ -4,7 +4,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { ChatMessage } from '../llm/types';
 import { rulesIn, type RuleSet } from '../rules/loader';
-import type { Draft, Mode, TokenMap, ToneSliders, VoiceProfile, VoiceSample } from './types';
+import { exemplarsText, selectExemplars } from './exemplars';
+import type { Draft, Mode, TokenMap, ToneSliders, VoiceProfile } from './types';
+
+export { exemplarsText, selectExemplars } from './exemplars';
 
 export interface PromptTemplates {
   version: string;
@@ -93,36 +96,8 @@ export function voiceSpecText(p: VoiceProfile): string {
 }
 
 // ---------- Layer C: exemplars ----------
-
-/**
- * Phase 1 selector: non-holdout, non-transcript samples, picking a spread of types and lengths
- * so the model copies the voice, not one format. Phase 2 replaces this with max-min embedding distance.
- */
-export function selectExemplars(samples: VoiceSample[], max = 4): VoiceSample[] {
-  const pool = samples.filter((s) => !s.isHoldout && s.type !== 'transcript');
-  const byType = new Map<string, VoiceSample[]>();
-  for (const s of pool) byType.set(s.type, [...(byType.get(s.type) ?? []), s]);
-  for (const list of byType.values()) list.sort((a, b) => a.text.length - b.text.length);
-  const picked: VoiceSample[] = [];
-  // Round-robin across types, alternating shortest/longest within a type.
-  let round = 0;
-  while (picked.length < max && picked.length < pool.length) {
-    for (const list of byType.values()) {
-      if (picked.length >= max) break;
-      const idx = round % 2 === 0 ? Math.floor(round / 2) : list.length - 1 - Math.floor(round / 2);
-      const s = list[idx];
-      if (s && !picked.includes(s)) picked.push(s);
-    }
-    round++;
-    if (round > pool.length * 2) break;
-  }
-  return picked;
-}
-
-export function exemplarsText(samples: VoiceSample[]): string {
-  if (samples.length === 0) return '(No samples yet. Follow the voice description above.)';
-  return samples.map((s, i) => `<sample ${i + 1} type="${s.type}">\n${s.text.trim()}\n</sample>`).join('\n\n');
-}
+// Selection and rendering live in ./exemplars (Phase 2: max-min embedding-distance diversity,
+// with the round-robin spread as a fallback). Re-exported above for back-compat.
 
 // ---------- POV block ----------
 

@@ -1,0 +1,6 @@
+{
+  "// note": "Full type-check including the Prisma-backed db layer. Run `npm run db:generate` first so @prisma/client exists. Used by `npm run typecheck:db` and CI's ci:db job.",
+  "extends": "./tsconfig.json",
+  "include": ["lib", "scripts", "eval", "*.ts"],
+  "exclude": ["node_modules"]
+}

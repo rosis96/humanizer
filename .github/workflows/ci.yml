@@ -19,3 +19,5 @@ jobs:
       - run: npm run rules:lint
       - run: npm test
       - run: npm run eval:integrity
+      # Type-check the Prisma-backed db layer, which needs a generated client.
+      - run: npm run ci:db

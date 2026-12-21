@@ -1,0 +1,182 @@
+// RevCadence Copy Humanizer — data model (spec §5).
+// Phase 2 actively uses Client, VoiceProfile, VoiceSample and PovExtract. Run, Variant, Review
+// and ABTest are defined now so the schema is complete; they are wired up in Phases 3–4.
+//
+// This file cannot be migrated or generated in a sandbox without network/Docker. On a real
+// machine: `npm run db:up` (Postgres via Docker) then `npm run db:migrate` and `npm run db:seed`.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Mode {
+  light
+  full
+}
+
+enum SampleType {
+  transcript
+  email
+  linkedin_post
+  other
+}
+
+enum VariantStatus {
+  ok
+  blocked
+}
+
+enum ReviewVerdict {
+  human
+  ai
+  unsure
+}
+
+model Client {
+  id            String         @id @default(cuid())
+  name          String         @unique
+  lockedPhrases String[]       @default([])
+  maxWords      Int?
+  defaultMode   Mode?
+  notes         String?
+  profiles      VoiceProfile[]
+  runs          Run[]
+  abTests       ABTest[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model VoiceProfile {
+  // A client can have several personas (e.g. one per sender).
+  id                    String        @id @default(cuid())
+  client                Client        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  clientId              String
+  senderName            String
+  // Tone sliders, 1–5 each.
+  warmAuthoritative     Int           @default(3)
+  formalConversational  Int           @default(3)
+  straightforwardPolite Int           @default(3)
+  playfulSerious        Int           @default(3)
+  readingLevelMin       Int           @default(6)
+  readingLevelMax       Int           @default(8)
+  sentenceLength        String        @default("mixed") // short | mixed | long
+  firstPerson           Boolean       @default(true)
+  contractions          Boolean       @default(true)
+  signOff               String?
+  usesPhrases           String[]      @default([])
+  neverUses             String[]      @default([])
+  facts                 String[]      @default([])
+  maxWords              Int?
+  maxWordsFollowUp      Int?
+  defaultMode           Mode?
+  notes                 String?
+  samples               VoiceSample[]
+  povExtracts           PovExtract[]
+  runs                  Run[]
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  @@index([clientId])
+}
+
+model VoiceSample {
+  id        String       @id @default(cuid())
+  profile   VoiceProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  profileId String
+  type      SampleType
+  text      String
+  // Held-out samples are never put in prompts; they are used for blind review (spec §6.4).
+  isHoldout Boolean      @default(false)
+  // Embedding for exemplar diversity selection; empty until computed.
+  embedding Float[]      @default([])
+  createdAt DateTime     @default(now())
+
+  @@index([profileId])
+}
+
+model PovExtract {
+  // Cached opinion/quote extraction from a profile's transcripts.
+  id         String       @id @default(cuid())
+  profile    VoiceProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  profileId  String
+  // Hash of the transcript text the quotes were extracted from, so we can reuse a cached result.
+  sourceHash String
+  quotes     String[]     @default([])
+  model      String
+  createdAt  DateTime     @default(now())
+
+  @@unique([profileId, sourceHash])
+  @@index([profileId])
+}
+
+model Run {
+  id            String       @id @default(cuid())
+  client        Client?      @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  clientId      String?
+  profile       VoiceProfile? @relation(fields: [profileId], references: [id], onDelete: SetNull)
+  profileId     String?
+  input         String
+  mode          Mode
+  modelConfig   Json
+  promptVersion String
+  rulesVersion  String
+  status        VariantStatus
+  costUsd       Float        @default(0)
+  latencyMs     Int          @default(0)
+  variants      Variant[]
+  createdAt     DateTime     @default(now())
+
+  @@index([clientId])
+  @@index([profileId])
+}
+
+model Variant {
+  id         String        @id @default(cuid())
+  run        Run           @relation(fields: [runId], references: [id], onDelete: Cascade)
+  runId      String
+  subject    String
+  body       String
+  humanScore Float
+  checks     Json
+  retries    Int           @default(0)
+  rank       Int
+  status     VariantStatus
+  reviews    Review[]
+  createdAt  DateTime      @default(now())
+
+  @@index([runId])
+}
+
+model Review {
+  id           String        @id @default(cuid())
+  variant      Variant       @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  variantId    String
+  reviewer     String
+  verdict      ReviewVerdict
+  // Id of the variant this one was preferred over in a pairwise blind review, if any.
+  preferredOver String?
+  comment      String?
+  createdAt    DateTime      @default(now())
+
+  @@index([variantId])
+}
+
+model ABTest {
+  id              String   @id @default(cuid())
+  client          Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  clientId        String
+  variantAId      String
+  variantBId      String
+  campaignName    String
+  sent            Int      @default(0)
+  replies         Int      @default(0)
+  positiveReplies Int      @default(0)
+  createdAt       DateTime @default(now())
+
+  @@index([clientId])
+}

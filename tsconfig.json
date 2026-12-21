@@ -14,5 +14,6 @@
     "noEmit": true
   },
   "include": ["lib", "scripts", "eval", "*.ts"],
-  "exclude": ["node_modules"]
+  "// exclude note": "lib/db/client.ts, lib/db/repo.ts and the db scripts import the generated @prisma/client, which needs `npm run db:generate`. They are excluded here so `npm run typecheck` is green without it; `npm run typecheck:db` (tsconfig.db.json) checks them after generate. lib/db/assemble.ts is pure and stays in.",
+  "exclude": ["node_modules", "lib/db/client.ts", "lib/db/repo.ts", "scripts/db-seed.ts", "scripts/extract-pov.ts"]
 }

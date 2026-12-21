@@ -1,5 +1,6 @@
 // CLI: npm run humanize -- --file email.txt --profile sample [--mode full|light] [--n 3]
 //                          [--preset default|cheap|gpt5|offline] [--json] [--no-log]
+//      npm run humanize -- --file email.txt --profile-id <dbId>   (load the profile from Postgres)
 // A file with several emails separated by "---" lines runs as a sequence.
 import { existsSync, readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
@@ -7,14 +8,25 @@ import { parseEmailFile } from '../lib/inputFile';
 import { createDeps } from '../lib/pipeline/deps';
 import { humanize, humanizeSequence, type HumanizeOutput } from '../lib/pipeline/orchestrator';
 import { loadProfileFile } from '../lib/pipeline/profile';
-import type { Mode, RunReport } from '../lib/pipeline/types';
+import type { Mode, RunReport, VoiceProfile } from '../lib/pipeline/types';
 import { cleanupRunLogs, writeRunLog } from '../lib/runLog';
+
+// The DB repo imports the generated @prisma/client and is excluded from the base tsconfig, so it is
+// loaded at runtime only (and only when --profile-id is used). The variable specifier keeps tsc from
+// resolving it during `npm run typecheck`; `npm run typecheck:db` checks it after `prisma generate`.
+async function loadProfileFromDb(id: string): Promise<VoiceProfile> {
+  const repoPath = '../lib/db/repo.ts';
+  const repo = (await import(repoPath)) as { loadProfile(profileId: string): Promise<VoiceProfile> };
+  return repo.loadProfile(id);
+}
 
 if (existsSync('.env')) process.loadEnvFile('.env');
 
-const HELP = `Usage: npm run humanize -- --file <email.txt> --profile <name|path.json> [options]
+const HELP = `Usage: npm run humanize -- --file <email.txt> (--profile <name|path.json> | --profile-id <dbId>) [options]
 
 Options:
+  --profile <name>    voice profile JSON from profiles/ (or a path to a .json file)
+  --profile-id <id>   load the voice profile from Postgres instead (needs DATABASE_URL + prisma generate)
   --mode full|light   full = rewrite in voice (default from profile), light = fix tells, keep structure
   --n <number>        variants to generate (default from config, 3)
   --preset <name>     model preset from config/models.yaml (default, cheap, gpt5, offline)
@@ -63,6 +75,7 @@ async function main(): Promise<number> {
     options: {
       file: { type: 'string', short: 'f' },
       profile: { type: 'string', short: 'p' },
+      'profile-id': { type: 'string' },
       mode: { type: 'string', short: 'm' },
       n: { type: 'string' },
       preset: { type: 'string' },
@@ -71,7 +84,7 @@ async function main(): Promise<number> {
       help: { type: 'boolean', short: 'h', default: false },
     },
   });
-  if (values.help || !values.file || !values.profile) {
+  if (values.help || !values.file || (!values.profile && !values['profile-id'])) {
     console.log(HELP);
     return values.help ? 0 : 1;
   }
@@ -81,7 +94,7 @@ async function main(): Promise<number> {
 
   const steps = parseEmailFile(readFileSync(values.file, 'utf8'));
   if (steps.length === 0) throw new Error(`${values.file} is empty`);
-  const profile = loadProfileFile(values.profile);
+  const profile = values['profile-id'] ? await loadProfileFromDb(values['profile-id']) : loadProfileFile(values.profile!);
   const deps = createDeps(values.preset);
   const req = { profile, mode: values.mode as Mode | undefined, n };
 

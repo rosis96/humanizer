@@ -1,0 +1,26 @@
+# Local Postgres for development. On Railway you get a managed Postgres instead; point
+# DATABASE_URL at that and skip this file.
+#   npm run db:up      # start Postgres in the background
+#   npm run db:migrate # create the schema
+#   npm run db:seed    # load profiles/*.json
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: humanizer-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: humanizer
+      POSTGRES_PASSWORD: humanizer
+      POSTGRES_DB: humanizer
+    ports:
+      - '5432:5432'
+    volumes:
+      - humanizer-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U humanizer -d humanizer']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  humanizer-pgdata:
